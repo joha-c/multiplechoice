@@ -1,0 +1,40 @@
+/*
+ * Las directivas de Tailwind inyectan todos los estilos base, componentes y utilidades.
+ * Esto reemplazará cualquier estilo preexistente en el archivo, así que
+ * asegúrate de no tener reglas CSS importantes que quieras conservar.
+*/
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * La capa `base` se utiliza para estilos generales y de la etiqueta `body`.
+ * Esto asegura que la página tenga un fondo y un tipo de letra consistentes
+ * en toda la aplicación.
+*/
+@layer base {
+  body {
+    @apply bg-gray-100 min-h-screen flex items-center justify-center p-4;
+    font-family: 'Inter', sans-serif;
+  }
+}
+
+/*
+ * La animación `fadeIn` se usa para que los elementos aparezcan suavemente.
+ * Se define aquí para poder aplicarla a cualquier componente de React con la
+ * clase `animate-fade-in`.
+*/
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-in-out;
+}
